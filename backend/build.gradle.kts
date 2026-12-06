@@ -59,4 +59,9 @@ allOpen {
 
 tasks.withType<Test> {
 	useJUnitPlatform()
+
+	environment(
+		"JWT_SECRET",
+		"local-test-only-secret-0123456789abcdef-0123456789abcdef"
+	)
 }
