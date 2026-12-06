@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional
 import org.springframework.web.server.ResponseStatusException
 import java.time.Clock
 import java.util.UUID
+import java.time.temporal.ChronoUnit
 
 @Transactional
 @Service
@@ -81,7 +82,7 @@ class TimerService(
     private fun apply(timer: Timer, block: TaskBlock, result: Applied, userId: UUID) {
         val snapshot = result.snapshot
         timer.timerState = snapshot.state
-        timer.endsAt = snapshot.endAt
+        timer.endsAt = snapshot.endAt?.truncatedTo(ChronoUnit.MICROS)
         timer.remainingSeconds = snapshot.remainingSeconds
 
         if (result.blockHasStarted) block.status = BlockStatus.IN_PROGRESS
